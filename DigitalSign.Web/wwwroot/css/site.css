@@ -1,0 +1,191 @@
+/* ===== EXISTING BASE (UNCHANGED) ===== */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: #f4f6f9; /* modern light gray */
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+/* ===== NEW PROFESSIONAL DASHBOARD STYLING ===== */
+
+/* 🔵 NAVBAR */
+.navbar {
+    height: 60px;
+}
+
+.navbar-brand {
+    font-size: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* 🔵 REMOVE GAP BELOW NAVBAR */
+.container-fluid {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* 🔵 ROW FIX (REMOVE EXTRA SPACING) */
+.row {
+    margin: 0;
+}
+
+/* 🔵 SIDEBAR CARD */
+.card {
+    border-radius: 12px;
+    border: none;
+    background: #ffffff;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+/* 🔵 NAV LINKS */
+.nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: 0.2s;
+}
+
+    .nav-link:hover {
+        color: #2d6cdf;
+        padding-left: 5px;
+    }
+
+/* 🔵 BUTTONS */
+.btn-primary {
+    background-color: #2d6cdf;
+    border: none;
+    border-radius: 6px;
+}
+
+    .btn-primary:hover {
+        background-color: #1f4fbf;
+    }
+
+.btn-warning {
+    border-radius: 6px;
+}
+
+.btn-secondary {
+    border-radius: 6px;
+}
+
+/* 🔵 TABLE DESIGN */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .table th {
+        background-color: #f1f3f5;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .table td {
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+/* 🔵 STATUS BADGE (SIGNED) */
+.badge,
+.bg-success {
+    background-color: #28a745 !important;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+/* 🔵 CARD SHADOW (SOFT LIKE WEBSITE) */
+.shadow-sm {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* 🔵 HEADINGS */
+h4, h5 {
+    font-weight: 600;
+}
+
+/* 🔵 TOAST */
+.toast {
+    border-radius: 8px;
+    opacity: 0.95;
+}
+
+/* 🔵 SMOOTH UI TRANSITIONS */
+* {
+    transition: all 0.2s ease-in-out;
+}
+/* 🔵 SIDEBAR STYLE */
+.sidebar-card {
+    height: 100%;
+    border-radius: 12px;
+}
+
+/* 🔵 SIDEBAR LINKS */
+.sidebar-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: #333;
+    transition: 0.2s;
+}
+
+    .sidebar-link:hover {
+        background-color: #eef3ff;
+        color: #2d6cdf;
+    }
+
+/* 🔵 MAIN CARD */
+.main-card {
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+    /* 🔵 HEADER ALIGNMENT */
+    .main-card h4 {
+        font-size: 20px;
+    }
+
+/* 🔵 TABLE WRAPPER */
+.table-responsive {
+    margin-top: 10px;
+}
+
+/* 🔵 REMOVE EXTRA SPACE */
+.row.g-3 {
+    margin-top: 0 !important;
+}

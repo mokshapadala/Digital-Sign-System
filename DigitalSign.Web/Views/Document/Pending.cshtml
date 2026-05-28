@@ -1,0 +1,52 @@
+﻿@model List<DigitalSign.Web.Models.DocumentDto>
+
+<h3>Documents to Sign</h3>
+
+<div class="card shadow-sm p-4">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>File</th>
+                <th>Status</th>
+                <th>Uploaded</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var doc in Model)
+            {
+                <tr>
+                    <td>@doc.FileName</td>
+
+                    <td>
+                        @if (doc.Status == "Signed")
+                        {
+                            <span class="badge bg-success">Signed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                    </td>
+
+                    <td>@doc.UploadedAt.ToString("dd MMM yyyy")</td>
+
+                    <td>
+                        @if (doc.Status != "Signed")
+                        {
+                            <form asp-action="Sign" method="post">
+                                <input type="hidden" name="documentId" value="@doc.Id" />
+                                <button class="btn btn-success btn-sm">Sign</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Completed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,118 @@
+﻿@model DigitalSign.Web.Models.RegisterViewModel
+
+<div class="d-flex justify-content-center">
+    <div class="card shadow-lg p-4" style="width: 500px; border-radius: 15px;">
+
+        <h3 class="text-center mb-4">Register</h3>
+
+        <form asp-controller="Account" asp-action="Register" method="post">
+
+            <!-- STEP 1 -->
+            <div id="step1">
+
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input asp-for="Password" type="password" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Role</label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="">-- Select Role --</option>
+                        <option value="Signer">Signer</option>
+                        <option value="Admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn btn-primary w-100" onclick="nextStep()">
+                    Next →
+                </button>
+                <div class="text-center mt-3">
+                    <a asp-controller="Account" asp-action="Login">
+                        Already have an account?
+                    </a>
+                </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="step2" style= "display:none">
+
+                <h5 class="mb-3">Additional Details</h5>
+
+                <div class="mb-3">
+                    <label>Mobile</label>
+                    <input asp-for="Mobile" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Company</label>
+                    <input asp-for="Company" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Designation</label>
+                    <input asp-for="Designation" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>City</label>
+                    <input asp-for="City" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Date of Birth</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-secondary w-50" onclick="prevStep()">
+                        ← Back
+                    </button>
+
+                    <button type="submit" class="btn btn-success w-50">
+                        Register
+                    </button>
+                </div>
+                <div class="text-center mt-3">
+                    <a asp-controller="Account" asp-action="Login">
+                        Already have an account?
+                    </a>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function nextStep() {
+            document.getElementById("step1").style.display = "none";
+            document.getElementById("step2").style.display = "block";
+        }
+
+        function prevStep() {
+            document.getElementById("step1").style.display = "block";
+            document.getElementById("step2").style.display = "none";
+        }
+
+        // 🔥 HANDLE SERVER VALIDATION (IMPORTANT)
+        var step = '@ViewBag.Step';
+        if (step === '2') {
+            document.getElementById("step1").style.display = "none";
+            document.getElementById("step2").style.display = "block";
+        }
+    </script>
+}

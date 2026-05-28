@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../DigitalSign.Web/DigitalSign.Web.csproj" />
+  <Project Path="DigitalSign.API.csproj" />
+</Solution>

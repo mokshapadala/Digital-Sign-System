@@ -1,0 +1,98 @@
+﻿@model List<DigitalSign.Web.Models.DocumentDto>
+
+<h3>Uploaded Documents</h3>
+
+<div class="card shadow-sm p-4">
+
+    <!-- BULK ASSIGN FORM -->
+    <form asp-action="AssignMultiple" method="post">
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label class="form-label">Select Signer</label>
+                <select name="signerId" class="form-select" required>
+                    <option value="">-- Select Signer --</option>
+                    @foreach (var user in ViewBag.Signers)
+                    {
+                        <option value="@user.Id">@user.Name (@user.Email)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-4 d-flex align-items-end">
+                <button class="btn btn-primary">
+                    Assign Selected
+                </button>
+            </div>
+        </div>
+
+        <!-- DOCUMENT TABLE -->
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>
+                        <input type="checkbox" id="selectAll" />
+                    </th>
+                    <th>ID</th>
+                    <th>File Name</th>
+                    <th>Status</th>
+                    <th>Uploaded At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var doc in Model)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="selectedDocs" value="@doc.Id" class="doc-checkbox" />
+                        </td>
+
+                        <td>@doc.Id</td>
+
+                        <td>@doc.FileName</td>
+
+                        <td>
+                            @if (doc.Status == "Signed")
+                            {
+                                <span class="badge bg-success">Signed</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            }
+                        </td>
+
+                        <td>@doc.UploadedAt.ToString("dd MMM yyyy HH:mm")</td>
+
+                        <td>
+                            <!-- ❌ Removed Assign Button -->
+
+                            <a class="btn btn-sm btn-secondary"
+                                   asp-controller="Document"
+                                   asp-action="Audit"
+                                   asp-route-id="@doc.Id">
+                                Audit
+                            </a>
+
+                            <form asp-action="Verify" asp-controller="Document" method="post" style="display:inline;">
+                                <input type="hidden" name="documentId" value="@doc.Id" />
+                                <button class="btn btn-warning btn-sm">Verify</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </form>
+</div>
+
+<!-- SELECT ALL SCRIPT -->
+<script>
+    document.getElementById("selectAll").addEventListener("change", function () {
+        let checkboxes = document.querySelectorAll(".doc-checkbox");
+        checkboxes.forEach(cb => cb.checked = this.checked);
+    });
+</script>

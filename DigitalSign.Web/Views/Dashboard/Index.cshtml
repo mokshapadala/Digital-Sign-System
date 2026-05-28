@@ -1,0 +1,78 @@
+﻿@model List<DigitalSign.Web.Models.DocumentDto>
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var role = Context.Session.GetString("role");
+}
+
+<div class="row g-3">
+    <!-- better spacing -->
+    <!-- 🔵 LEFT SIDEBAR -->
+    <div class="col-md-3">
+        <div class="card shadow-sm sidebar-card">
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-3">Navigation</h5>
+                <hr class="mt-0" />
+
+                @if (role == "Admin")
+                {
+                    <ul class="nav flex-column gap-2">
+                        <li class="nav-item">
+                            <a class="nav-link sidebar-link"
+                                   asp-controller="Document"
+                                   asp-action="Upload">
+                                📤 Upload Document
+                            </a>
+                        </li>
+                    </ul>
+                }
+                else if (role == "Signer")
+                {
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="btn btn-primary w-100"
+                                   asp-controller="Document"
+                                   asp-action="Pending">
+                                ✍ Documents to Sign
+                            </a>
+                        </li>
+                    </ul>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔵 RIGHT CONTENT -->
+    <div class="col-md-9">
+
+        @if (role == "Admin")
+        {
+            <div class="card shadow-sm main-card">
+                <!-- CONTENT -->
+                <div class="table-responsive">
+                    <partial name="~/Views/Document/_DocumentList.cshtml" model="Model" />
+                </div>
+
+            </div>
+        }
+
+        @if (role == "Signer")
+        {
+            <div class="card shadow-sm main-card text-center">
+
+                <h5 class="fw-bold mb-3">Documents to Sign</h5>
+
+                <a class="btn btn-primary px-4"
+                       asp-controller="Document"
+                       asp-action="Pending">
+                    View Pending Documents
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>

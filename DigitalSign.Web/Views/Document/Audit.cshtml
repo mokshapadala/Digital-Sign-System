@@ -1,0 +1,41 @@
+﻿@model List<DigitalSign.Web.Models.AuditDto>
+
+<h3>Audit Trail</h3>
+
+<div class="card shadow-sm p-4">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Signed At</th>
+                <th>IP</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.SignerName</td>
+                    <td>@a.SignerEmail</td>
+
+                    <td>
+                        @if (a.Status == "Signed")
+                        {
+                            <span class="badge bg-success">Signed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                    </td>
+
+                    <td>@(a.SignedAt?.ToString("dd MMM yyyy HH:mm") ?? "-")</td>
+                    <td>@a.SignedIp</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
